@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Felipe Giaconia Stabile — Resume</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  /* ── THRIVE DESIGN TOKENS ── */
+  :root {
+    --neutral-50:  #FAF8F4;
+    --neutral-100: #F2EFE8;
+    --neutral-200: #E5E0D4;
+    --neutral-300: #C9C2B2;
+    --neutral-400: #9A9284;
+    --neutral-500: #6B645A;
+    --neutral-600: #4A453D;
+    --neutral-700: #332F29;
+    --neutral-800: #221F1B;
+    --neutral-900: #14110E;
+
+    --brand-50:  #F0F4EE;
+    --brand-100: #DCE5D7;
+    --brand-200: #BDCBB5;
+    --brand-300: #96AC8C;
+    --brand-400: #7A9370;
+    --brand-500: #5E7855;
+    --brand-600: #465C3F;
+
+    --rose-100: #FCE7E0;
+    --rose-300: #F2B8A8;
+    --rose-500: #D9806B;
+
+    --bg:            var(--neutral-50);
+    --surface1:      var(--neutral-100);
+    --surface2:      var(--neutral-200);
+    --border:        var(--neutral-200);
+    --border-vis:    var(--neutral-300);
+    --text1:         var(--neutral-900);
+    --text2:         var(--neutral-600);
+    --text3:         var(--neutral-500);
+    --text4:         var(--neutral-400);
+    --accent:        var(--brand-500);
+    --accent-subtle: var(--brand-100);
+
+    --font-display: 'Fraunces', 'Times New Roman', Georgia, serif;
+    --font-sans: 'Inter', -apple-system, system-ui, sans-serif;
+
+    --r-element:   6px;
+    --r-control:   10px;
+    --r-component: 16px;
+    --r-pill:      999px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text1);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── PAGE SHELL ── */
+  .page {
+    max-width: 900px;
+    margin: 48px auto;
+    background: var(--bg);
+    border-radius: var(--r-component);
+    overflow: hidden;
+    box-shadow: 0 2px 40px rgba(20,17,14,0.08), 0 0 0 1px var(--border);
+  }
+
+  /* ── PAINTERLY HEADER BAND ── */
+  .header-band {
+    position: relative;
+    overflow: hidden;
+    padding: 52px 56px 44px;
+    background: var(--neutral-50);
+  }
+
+  .header-band .wash {
+    position: absolute;
+    mix-blend-mode: multiply;
+    filter: blur(55px);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .header-band .w1 {
+    top: -20%; left: -5%;
+    width: 65%; height: 200%;
+    background: radial-gradient(ellipse at 50% 50%,
+      rgba(220,229,215,0.90) 0%,
+      rgba(220,229,215,0.45) 50%,
+      rgba(220,229,215,0.00) 80%);
+  }
+  .header-band .w2 {
+    top: -10%; right: -5%;
+    width: 55%; height: 190%;
+    background: radial-gradient(ellipse at 45% 55%,
+      rgba(242,184,168,0.60) 0%,
+      rgba(242,184,168,0.28) 50%,
+      rgba(242,184,168,0.00) 80%);
+  }
+  .header-band .w3 {
+    bottom: -30%; left: 25%;
+    width: 60%; height: 150%;
+    background: radial-gradient(ellipse at 50% 40%,
+      rgba(189,203,181,0.70) 0%,
+      rgba(189,203,181,0.30) 50%,
+      rgba(189,203,181,0.00) 80%);
+  }
+
+  .header-content { position: relative; z-index: 2; }
+
+  .header-name {
+    font-family: var(--font-display);
+    font-size: 48px;
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--text1);
+    margin-bottom: 8px;
+  }
+
+  .header-title {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .header-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+    align-items: center;
+  }
+
+  .meta-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--text2);
+  }
+
+  .meta-dot {
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: var(--brand-300);
+    flex-shrink: 0;
+  }
+
+  /* ── TWO-COLUMN BODY ── */
+  .body-layout {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    background: var(--surface1);
+    padding: 40px 28px;
+    border-right: 1px solid var(--border);
+  }
+
+  .sidebar-section { margin-bottom: 36px; }
+  .sidebar-section:last-child { margin-bottom: 0; }
+
+  .sidebar-heading {
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--brand-200);
+  }
+
+  .skill-pill {
+    display: inline-block;
+    background: var(--accent-subtle);
+    color: var(--brand-600);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 11px;
+    border-radius: var(--r-pill);
+    margin: 0 4px 6px 0;
+    line-height: 1.3;
+  }
+
+  .cert-item {
+    font-size: 12px;
+    color: var(--text2);
+    line-height: 1.45;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .cert-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+  /* ── MAIN CONTENT ── */
+  .main-content { padding: 40px 48px; }
+
+  /* ── SECTION ── */
+  .section { margin-bottom: 40px; }
+  .section:last-child { margin-bottom: 0; }
+
+  .section-heading {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--text1);
+    letter-spacing: -0.01em;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-heading::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── EXPERIENCE ENTRY ── */
+  .exp-entry {
+    display: grid;
+    grid-template-columns: 1fr;
+    margin-bottom: 28px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    padding-left: 18px;
+  }
+  .exp-entry:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .exp-entry::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 6px;
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--brand-300);
+  }
+  .exp-entry::after {
+    content: '';
+    position: absolute;
+    left: 3px; top: 16px;
+    bottom: -28px;
+    width: 1px;
+    background: var(--border);
+  }
+  .exp-entry:last-child::after { display: none; }
+
+  .exp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 4px;
+  }
+
+  .exp-company {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--text1);
+    letter-spacing: -0.01em;
+  }
+
+  .exp-tenure {
+    font-size: 12px;
+    color: var(--text3);
+    white-space: nowrap;
+    padding-top: 2px;
+  }
+
+  .exp-role {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+
+  .exp-location {
+    font-size: 12px;
+    color: var(--text4);
+    margin-bottom: 10px;
+  }
+
+  .exp-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .exp-bullets li {
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.65;
+    padding-left: 14px;
+    position: relative;
+  }
+  .exp-bullets li::before {
+    content: '–';
+    position: absolute;
+    left: 0;
+    color: var(--text4);
+  }
+
+  /* ── EDUCATION ── */
+  .edu-entry {
+    margin-bottom: 16px;
+    padding-left: 18px;
+    position: relative;
+  }
+  .edu-entry::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 6px;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    border: 1.5px solid var(--brand-300);
+    background: var(--bg);
+  }
+  .edu-entry:last-child { margin-bottom: 0; }
+
+  .edu-school {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--text1);
+    letter-spacing: -0.01em;
+  }
+  .edu-detail {
+    font-size: 12px;
+    color: var(--text3);
+    margin-top: 1px;
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    body { background: white; }
+    .page { max-width: 100%; margin: 0; box-shadow: none; border-radius: 0; }
+    .header-band { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .sidebar { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+
+  @media (max-width: 700px) {
+    .body-layout { grid-template-columns: 1fr; }
+    .sidebar { border-right: none; border-bottom: 1px solid var(--border); }
+    .header-name { font-size: 36px; }
+    .page { margin: 0; border-radius: 0; }
+    .main-content { padding: 32px 28px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- ── PAINTERLY HEADER ── -->
+  <div class="header-band">
+    <div class="wash w1"></div>
+    <div class="wash w2"></div>
+    <div class="wash w3"></div>
+    <div class="header-content">
+      <h1 class="header-name">Felipe Giaconia Stabile</h1>
+      <p class="header-title">Founding Designer &nbsp;·&nbsp; 0-to-1 Product & Brand &nbsp;·&nbsp; Generative UX</p>
+      <div class="header-meta">
+        <span class="meta-item">
+          <span class="meta-dot"></span>Vienna, Austria
+        </span>
+        <span class="meta-item">
+          <span class="meta-dot"></span>+39 366 2541258
+        </span>
+        <a href="mailto:felipeg400@gmail.com" class="meta-item" style="text-decoration:none;">
+          <span class="meta-dot"></span>felipeg400@gmail.com
+        </a>
+        <a href="https://www.linkedin.com/in/felipegiaconiastabile/" target="_blank" class="meta-item" style="text-decoration:none;">
+          <span class="meta-dot"></span>linkedin / felipegiaconiastabile
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── BODY ── -->
+  <div class="body-layout">
+
+    <!-- ── SIDEBAR ── -->
+    <aside class="sidebar">
+
+      <div class="sidebar-section">
+        <p class="sidebar-heading">Top Skills</p>
+        <span class="skill-pill">Visual Identity</span>
+        <span class="skill-pill">Product & Brand</span>
+        <span class="skill-pill">0-to-1 Design</span>
+        <span class="skill-pill">Generative UX</span>
+        <span class="skill-pill">UX Strategy</span>
+      </div>
+
+      <div class="sidebar-section">
+        <p class="sidebar-heading">Languages</p>
+        <div class="cert-item">Spanish — Native</div>
+        <div class="cert-item">English — Professional</div>
+        <div class="cert-item">Italian — Professional</div>
+      </div>
+
+      <div class="sidebar-section">
+        <p class="sidebar-heading">Education</p>
+        <div class="cert-item">
+          Universidad Nacional de La Plata<br>
+          <span style="color:var(--text3);font-size:11px;">Graphic Design · 2005 – 2010</span>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- ── MAIN CONTENT ── -->
+    <main class="main-content">
+
+      <section class="section">
+        <h2 class="section-heading">Experience</h2>
+
+        <div class="exp-entry">
+          <div class="exp-header">
+            <span class="exp-company">Pwned Labs</span>
+            <span class="exp-tenure">Jun 2023 – Present &nbsp;·&nbsp; 3 yr</span>
+          </div>
+          <p class="exp-role">Founding Designer — 0-to-1 product & brand — Generative UX</p>
+          <p class="exp-location">Dubai, United Arab Emirates</p>
+          <ul class="exp-bullets">
+            <li>Joined as the first design hire and built product and brand from zero to one — defining the visual identity, voice, interaction patterns, and design language now used across +50 surfaces.</li>
+            <li>Set the design and brand direction the rest of the team works against — principles, patterns, and voice guidelines.</li>
+            <li>Partnered directly with the founder on product strategy — running rapid prototyping cycles, customer-facing surfaces, and the pricing → onboarding → in-product narrative.</li>
+          </ul>
+        </div>
+
+        <div class="exp-entry">
+          <div class="exp-header">
+            <span class="exp-company">INE</span>
+            <span class="exp-tenure">Jan 2019 – Jan 2023 &nbsp;·&nbsp; 4 yr 1 mo</span>
+          </div>
+          <p class="exp-role">UX / UI Designer</p>
+          <p class="exp-location">Raleigh, NC</p>
+          <ul class="exp-bullets">
+            <li>UI for Marketing · Education · Events · SoMe.</li>
+            <li>Owned the visual brand refresh for Marketing events 2020/21 — partnered with marketing on launch assets that drove Black Hat across the world.</li>
+            <li>Set design direction across product, engineering, and marketing — turned cross-functional alignment into shipped work, not just meetings.</li>
+          </ul>
+        </div>
+
+        <div class="exp-entry">
+          <div class="exp-header">
+            <span class="exp-company">Independent</span>
+            <span class="exp-tenure">Aug 2018 – Jan 2019 &nbsp;·&nbsp; 6 mo</span>
+          </div>
+          <p class="exp-role">UX/UI Consultant</p>
+          <p class="exp-location">La Plata, Argentina</p>
+          <ul class="exp-bullets">
+            <li>Led UX strategy for a portfolio of Tech and SaaS clients — turning complex business challenges into shipped, user-centered products. Owned discovery through delivery, working directly with founders.</li>
+          </ul>
+        </div>
+
+        <div class="exp-entry">
+          <div class="exp-header">
+            <span class="exp-company">HACEMOS</span>
+            <span class="exp-tenure">Mar 2015 – Aug 2018 &nbsp;·&nbsp; 3 yr 6 mo</span>
+          </div>
+          <p class="exp-role">Social Media & Brand Consultant</p>
+          <p class="exp-location">hacemosweb.org</p>
+          <ul class="exp-bullets">
+            <li>Designed and ran content/brand strategy across a network of 90 owned and client websites reaching 2.7M+ monthly users. Owned design, SEO positioning, and editorial direction.</li>
+          </ul>
+        </div>
+
+        <div class="exp-entry">
+          <div class="exp-header">
+            <span class="exp-company">NeetBlogs</span>
+            <span class="exp-tenure">Nov 2011 – Mar 2015 &nbsp;·&nbsp; 3 yr 5 mo</span>
+          </div>
+          <p class="exp-role">Designer</p>
+          <p class="exp-location">neetblogs.com</p>
+          <ul class="exp-bullets">
+            <li>Designer for a thematic blog network focused on values-driven communication — covered visual identity, web design, and content systems across the network.</li>
+          </ul>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+</div>
+
+</body>
+</html>
